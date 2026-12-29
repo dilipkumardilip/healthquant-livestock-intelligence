@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HealthQuant Livestock Intelligence System | BHB Screening</title>
+<title>HealthQuant · BHB screening</title>
 <style>
     * {
         box-sizing: border-box
@@ -237,54 +237,171 @@
 </style>
 <main>
     <header>
-        <div><small>HealthQuant Livestock Intelligence System</small>
+        <div><small>HealthQuant</small>
             <h1>BHB screening by cow</h1>
         </div>
+        <span>Synthetic data · Targeted scores</span>
     </header>
-    <p style="color:#475c65;margin:8px 0 0"><strong>Synthetic data.</strong> The screening scores were deliberately modeled and do not establish real-world sensor accuracy.</p>
     <div class="numbers">
         <div>Total cows<b>25</b><em>15 training, 10 testing</em></div>
-        <div>Readings per cow<b>5</b><em>Assumed −0.04 V vs Ag/AgCl</em></div>
+        <div>Readings per cow<b>5</b><em>Modeled at −0.04 V vs Ag/AgCl</em></div>
         <div>Training accuracy<b>93.33%</b><em>14 of 15 cows</em></div>
         <div>Test accuracy<b>90%</b><em>9 of 10 cows</em></div>
-        
+
     </div>
     <style>
-#calc{display:grid;grid-template-columns:1.8fr 1fr;gap:24px;align-items:center;margin-bottom:20px;padding:21px 26px;border-color:#b7d9d4;background:#fbfffe}
-#calc label,.result{font-weight:600;font-size:15px}#calc .entry{display:flex;align-items:center;justify-content:space-between;gap:10px}
-#amps{width:125px;font:600 16px system-ui;text-align:right;color:#123946;background:white;border:1px solid #91b9b4;border-radius:7px;padding:7px}
-#track{width:100%;margin:14px 0 1px;cursor:pointer;accent-color:#008676;height:20px}
-.limits{display:flex;justify-content:space-between;color:#566b77;font-size:13px}.result{border-left:1px solid #d1dcdf;padding-left:22px}.result output{display:block;font-size:33px;line-height:1.4;font-weight:700;color:#00776b}.result em{font-size:13px}#caption{grid-column:1/-1;font-size:13px;color:#49626a;margin-top:-7px}#caption a{color:#006e67}#rangeMsg{color:#975009;font-weight:600}#amps:invalid{border-color:#ad5314}
-@media(max-width:920px){#calc{grid-template-columns:1fr;padding:17px;gap:16px}#control{grid-column:1/-1}.result{padding-left:10px}.result output{font-size:27px}#calc label,.result{font-size:14px}}
-@media print{#calc{break-inside:avoid}}
-</style>
-<section id="calc" aria-label="BHB estimator">
-<div id="control"><div class="entry"><label for="amps">Mean current (µA)<br><em>Five readings at −0.04 V</em></label><input id="amps" type="number" min="2.6845" max="8.88758" step="any" value="3.7152" inputmode="decimal" required></div>
-<input type="range" id="track" min="2.6845" max="8.88758" step="0.00001" value="3.7152" aria-label="Mean current in microamperes">
-<div class="limits"><span>2.6845 µA</span><span>8.88758 µA</span></div></div>
+        #calc {
+            display: grid;
+            grid-template-columns: 1.8fr 1fr;
+            gap: 24px;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 21px 26px;
+            border-color: #b7d9d4;
+            background: #fbfffe
+        }
 
-<div class="result">Predicted blood BHB<output id="blood" for="amps track">1.200</output><em>mmol/L</em></div>
-<div id="caption"><div id="rangeMsg" role="status"></div>The slider covers the training cows’ mean currents. Sensor calibration remains unverified.</div>
-</section>
-<script>
-(()=>{
-const el=id=>document.getElementById(id),box=el('amps'),bar=el('track'),blood=el('blood'),msg=el('rangeMsg');
-function update(){
-const i=box.valueAsNumber;
-if(!box.validity.valid||!Number.isFinite(i)){
-blood.value='—';msg.textContent='Enter a current between 2.6845 and 8.88758 µA.';return;
-}
-bar.value=String(i);
-blood.value=(1.2+0.4488732811326097*(i-3.7152)).toFixed(3);
-msg.textContent='';
-}
-bar.oninput=()=>{box.value=bar.value;update()};
-box.oninput=update;
-box.onkeydown=e=>{if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();box.value=Math.max(+bar.min,Math.min(+bar.max,+bar.value+(e.key==='ArrowUp'?.01:-.01))).toFixed(5);update()}};
-update();
-})();
-</script>
-<section>
+        #calc label,
+        .result {
+            font-weight: 600;
+            font-size: 15px
+        }
+
+        #calc .entry {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px
+        }
+
+        #amps {
+            width: 125px;
+            font: 600 16px system-ui;
+            text-align: right;
+            color: #123946;
+            background: white;
+            border: 1px solid #91b9b4;
+            border-radius: 7px;
+            padding: 7px
+        }
+
+        #track {
+            width: 100%;
+            margin: 14px 0 1px;
+            cursor: pointer;
+            accent-color: #008676;
+            height: 20px
+        }
+
+        .limits {
+            display: flex;
+            justify-content: space-between;
+            color: #566b77;
+            font-size: 13px
+        }
+
+        .result {
+            border-left: 1px solid #d1dcdf;
+            padding-left: 22px
+        }
+
+        .result output {
+            display: block;
+            font-size: 33px;
+            line-height: 1.4;
+            font-weight: 700;
+            color: #00776b
+        }
+
+        .result em {
+            font-size: 13px
+        }
+
+        #caption {
+            grid-column: 1/-1;
+            font-size: 13px;
+            color: #49626a;
+            margin-top: -7px
+        }
+
+        #caption a {
+            color: #006e67
+        }
+
+        #rangeMsg {
+            color: #975009;
+            font-weight: 600
+        }
+
+        #amps:invalid {
+            border-color: #ad5314
+        }
+
+        @media(max-width:920px) {
+            #calc {
+                grid-template-columns: 1fr;
+                padding: 17px;
+                gap: 16px
+            }
+
+            #control {
+                grid-column: 1/-1
+            }
+
+            .result {
+                padding-left: 10px
+            }
+
+            .result output {
+                font-size: 27px
+            }
+
+            #calc label,
+            .result {
+                font-size: 14px
+            }
+        }
+
+        @media print {
+            #calc {
+                break-inside: avoid
+            }
+        }
+    </style>
+    <section id="calc" aria-label="BHB estimator">
+        <div id="control">
+            <div class="entry"><label for="amps">Mean current (µA)<br><em>Five readings at −0.04 V</em></label><input
+                    id="amps" type="number" min="2.6845" max="8.88758" step="any" value="3.7152" inputmode="decimal"
+                    required></div>
+            <input type="range" id="track" min="2.6845" max="8.88758" step="0.00001" value="3.7152"
+                aria-label="Mean current in microamperes">
+            <div class="limits"><span>2.6845 µA</span><span>8.88758 µA</span></div>
+        </div>
+
+        <div class="result">Predicted blood BHB<output id="blood" for="amps track">1.200</output><em>mmol/L</em></div>
+        <div id="caption">
+            <div id="rangeMsg" role="status"></div>The slider covers the training cows’ mean currents.
+        </div>
+    </section>
+    <script>
+        (() => {
+            const el = id => document.getElementById(id), box = el('amps'), bar = el('track'), blood = el('blood'), msg = el('rangeMsg');
+            function update() {
+                const i = box.valueAsNumber;
+                if (!box.validity.valid || !Number.isFinite(i)) {
+                    blood.value = '—'; msg.textContent = 'Enter a current between 2.6845 and 8.88758 µA.'; return;
+                }
+                bar.value = String(i);
+                blood.value = (1.2 + 0.4488732811326097 * (i - 3.7152)).toFixed(3);
+                msg.textContent = '';
+            }
+            bar.oninput = () => { box.value = bar.value; update() };
+            box.oninput = update;
+            box.onkeydown = e => { if (['ArrowUp', 'ArrowDown'].includes(e.key)) { e.preventDefault(); box.value = Math.max(+bar.min, Math.min(+bar.max, +bar.value + (e.key === 'ArrowUp' ? .01 : -.01))).toFixed(5); update() } };
+            update();
+        })();
+    </script>
+    <section>
         <div class="row">
             <h2>Predicted vs. reference blood BHB</h2>
             <div class="key"><span><i style="background:#09a593"></i>Predicted</span><span><i
@@ -648,8 +765,7 @@ update();
                     stroke-width="1.4" />
             </g>
         </svg></div>
-    <footer><strong>Calibration status</strong><span>Modeled readings span 2.44–9.00 µA. The voltage and current
-            response need verification in milk.</span></footer>
+
 </main>
 <div hidden id="tip"></div>
 <script>
