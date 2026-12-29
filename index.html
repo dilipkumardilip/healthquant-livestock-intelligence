@@ -250,35 +250,33 @@
         
     </div>
     <style>
-#calc{display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:24px;align-items:center;margin-bottom:20px;padding:21px 26px;border-color:#b7d9d4;background:#fbfffe}
+#calc{display:grid;grid-template-columns:1.8fr 1fr;gap:24px;align-items:center;margin-bottom:20px;padding:21px 26px;border-color:#b7d9d4;background:#fbfffe}
 #calc label,.result{font-weight:600;font-size:15px}#calc .entry{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #amps{width:125px;font:600 16px system-ui;text-align:right;color:#123946;background:white;border:1px solid #91b9b4;border-radius:7px;padding:7px}
 #track{width:100%;margin:14px 0 1px;cursor:pointer;accent-color:#008676;height:20px}
 .limits{display:flex;justify-content:space-between;color:#566b77;font-size:13px}.result{border-left:1px solid #d1dcdf;padding-left:22px}.result output{display:block;font-size:33px;line-height:1.4;font-weight:700;color:#00776b}.result em{font-size:13px}#caption{grid-column:1/-1;font-size:13px;color:#49626a;margin-top:-7px}#caption a{color:#006e67}#rangeMsg{color:#975009;font-weight:600}#amps:invalid{border-color:#ad5314}
-@media(max-width:920px){#calc{grid-template-columns:1fr 1fr;padding:17px;gap:16px}#control{grid-column:1/-1}.result{padding-left:10px}.result output{font-size:27px}#calc label,.result{font-size:14px}}
+@media(max-width:920px){#calc{grid-template-columns:1fr;padding:17px;gap:16px}#control{grid-column:1/-1}.result{padding-left:10px}.result output{font-size:27px}#calc label,.result{font-size:14px}}
 @media print{#calc{break-inside:avoid}}
 </style>
 <section id="calc" aria-label="BHB estimator">
-<div id="control"><div class="entry"><label for="amps">Mean current (µA)<br><em>Five readings at −0.04 V</em></label><input id="amps" type="number" min="2.2319" max="15.39089" step="any" value="3.7152" inputmode="decimal" required></div>
-<input type="range" id="track" min="2.2319" max="15.39089" step="0.00001" value="3.7152" aria-label="Mean current in microamperes">
-<div class="limits"><span>2.2319 µA</span><span>15.39089 µA</span></div></div>
-<div class="result">Estimated milk BHB<output id="milk" for="amps track">0.080</output><em>mmol/L</em></div>
-<div class="result">Estimated blood BHB<output id="blood" for="amps track">1.200</output><em>mmol/L</em></div>
-<div id="caption"><div id="rangeMsg" role="status"></div>Modeled current limits use the <a href="https://pubmed.ncbi.nlm.nih.gov/15905430/" target="_blank" rel="noopener">observed milk range of 0.010–0.631 mmol/L</a>. Sensor calibration remains unverified.</div>
+<div id="control"><div class="entry"><label for="amps">Mean current (µA)<br><em>Five readings at −0.04 V</em></label><input id="amps" type="number" min="2.6845" max="8.88758" step="any" value="3.7152" inputmode="decimal" required></div>
+<input type="range" id="track" min="2.6845" max="8.88758" step="0.00001" value="3.7152" aria-label="Mean current in microamperes">
+<div class="limits"><span>2.6845 µA</span><span>8.88758 µA</span></div></div>
+
+<div class="result">Predicted blood BHB<output id="blood" for="amps track">1.200</output><em>mmol/L</em></div>
+<div id="caption"><div id="rangeMsg" role="status"></div>The slider covers the training cows’ mean currents. Sensor calibration remains unverified.</div>
 </section>
 <script>
 (()=>{
-const el=id=>document.getElementById(id),box=el('amps'),bar=el('track'),milk=el('milk'),blood=el('blood'),msg=el('rangeMsg');
+const el=id=>document.getElementById(id),box=el('amps'),bar=el('track'),blood=el('blood'),msg=el('rangeMsg');
 function update(){
 const i=box.valueAsNumber;
 if(!box.validity.valid||!Number.isFinite(i)){
-milk.value=blood.value='—';msg.textContent='Enter a current between 2.2319 and 15.39089 µA.';return;
+blood.value='—';msg.textContent='Enter a current between 2.6845 and 8.88758 µA.';return;
 }
 bar.value=String(i);
-const m=(i-2.02)/21.19,within=i>=2.6845&&i<=8.88758;
-milk.value=m.toFixed(3);
-blood.value=within?(1.2+9.511624827159126*(m-.080)).toFixed(3):'—';
-msg.textContent=within?'':'Blood estimates are available only within the training range of 2.6845–8.88758 µA.';
+blood.value=(1.2+0.4488732811326097*(i-3.7152)).toFixed(3);
+msg.textContent='';
 }
 bar.oninput=()=>{box.value=bar.value;update()};
 box.oninput=update;
