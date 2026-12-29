@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HealthQuant Livestock Intelligence System | BHB Screening</title>
+<style>
+    * {
+        box-sizing: border-box
+    }
+
+    body {
+        background: #f4f6f6;
+        color: #122c3c;
+        margin: 0;
+        font: 15px/1.45 -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+        font-variant-numeric: tabular-nums
+    }
+
+    main {
+        max-width: 1190px;
+        width: 93%;
+        margin: clamp(20px, 4vh, 52px) auto
+    }
+
+    header,
+    .row,
+    .key,
+    footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        flex-wrap: wrap
+    }
+
+    small {
+        font-weight: 650;
+        color: #08766e;
+        font-size: 12px;
+        letter-spacing: 1.7px;
+        text-transform: uppercase
+    }
+
+    h1,
+    h2 {
+        margin: 0;
+        letter-spacing: -.04em
+    }
+
+    h1 {
+        font-size: clamp(26px, 3vw, 38px)
+    }
+
+    h2 {
+        font-size: 21px
+    }
+
+    header span {
+        padding: 6px 13px;
+        background: #e0eee9;
+        color: #12594d;
+        font-size: 13px;
+        font-weight: 600;
+        border-radius: 20px
+    }
+
+    .numbers {
+        display: grid;
+        grid-template-columns: 1.2fr 1.2fr 1fr 1fr;
+        padding: 24px 0
+    }
+
+    .numbers div {
+        padding: 0 2.5vw;
+        border-left: 1px solid #d1dcdf;
+        color: #435867;
+        font-weight: 550
+    }
+
+    .numbers div:first-child {
+        padding-left: 0;
+        border: 0
+    }
+
+    .numbers b {
+        display: block;
+        font-size: clamp(34px, 3.5vw, 48px);
+        line-height: 1.25;
+        letter-spacing: -.045em;
+        color: #122c3c
+    }
+
+    .numbers div:nth-child(2) b {
+        color: #008676
+    }
+
+    em {
+        font-style: normal;
+        font-weight: 400;
+        color: #566b77;
+        font-size: 14px
+    }
+
+    section {
+        background: white;
+        border: 1px solid #dfE6e7;
+        border-radius: 16px;
+        padding: 22px 26px 16px
+    }
+
+    .key {
+        font-size: 14px;
+        gap: 22px
+    }
+
+    .key i {
+        display: inline-block;
+        width: 11px;
+        height: 11px;
+        border-radius: 3px;
+        margin-right: 7px
+    }
+
+    .chart {
+        overflow-x: auto;
+        margin-top: 10px
+    }
+
+    svg {
+        display: block;
+        width: 100%;
+        min-width: 860px
+    }
+
+    text {
+        fill: #506675;
+        font: 13px -apple-system, Arial, sans-serif
+    }
+
+    g:hover .bg,
+    g:focus .bg {
+        fill: #dcebe9
+    }
+
+    g {
+        outline: none
+    }
+
+    footer {
+        margin: 20px 0 0;
+        border-left: 4px solid #079683;
+        padding: 5px 16px;
+        justify-content: flex-start;
+        font-size: 16px
+    }
+
+    footer strong {
+        color: #08766e
+    }
+
+    #tip {
+        position: fixed;
+        pointer-events: none;
+        background: #122c3c;
+        color: white;
+        padding: 11px 15px;
+        border-radius: 9px;
+        font-size: 14px;
+        box-shadow: 0 4px 24px #0002
+    }
+
+    @media(max-width:760px) {
+        .numbers {
+            grid-template-columns: 1fr 1fr;
+            gap: 18px 0
+        }
+
+        .numbers div:nth-child(odd) {
+            border: none;
+            padding: 0
+        }
+
+        section {
+            padding: 16px
+        }
+
+        .row,
+        header,
+        footer {
+            gap: 7px
+        }
+
+        header span {
+            font-size: 12px
+        }
+
+        footer {
+            font-size: 15px
+        }
+
+        .numbers div {
+            font-size: 14px
+        }
+
+        em {
+            font-size: 12px
+        }
+
+        svg {
+            min-width: 920px
+        }
+    }
+
+    @media print {
+        @page {
+            size: landscape;
+            margin: 10mm
+        }
+
+        main {
+            width: 100%;
+            margin: 0
+        }
+
+        * {
+            print-color-adjust: exact
+        }
+
+        svg {
+            min-width: 0
+        }
+
+        #tip {
+            display: none
+        }
+    }
+</style>
+<main>
+    <header>
+        <div><small>HealthQuant Livestock Intelligence System</small>
+            <h1>BHB screening by cow</h1>
+        </div>
+    </header>
+    <p style="color:#475c65;margin:8px 0 0"><strong>Synthetic data.</strong> The screening scores were deliberately modeled and do not establish real-world sensor accuracy.</p>
+    <div class="numbers">
+        <div>Total cows<b>25</b><em>15 training, 10 testing</em></div>
+        <div>Readings per cow<b>5</b><em>Assumed −0.04 V vs Ag/AgCl</em></div>
+        <div>Training accuracy<b>93.33%</b><em>14 of 15 cows</em></div>
+        <div>Test accuracy<b>90%</b><em>9 of 10 cows</em></div>
+        
+    </div>
+    <style>
+#calc{display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:24px;align-items:center;margin-bottom:20px;padding:21px 26px;border-color:#b7d9d4;background:#fbfffe}
+#calc label,.result{font-weight:600;font-size:15px}#calc .entry{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#amps{width:125px;font:600 16px system-ui;text-align:right;color:#123946;background:white;border:1px solid #91b9b4;border-radius:7px;padding:7px}
+#track{width:100%;margin:14px 0 1px;cursor:pointer;accent-color:#008676;height:20px}
+.limits{display:flex;justify-content:space-between;color:#566b77;font-size:13px}.result{border-left:1px solid #d1dcdf;padding-left:22px}.result output{display:block;font-size:33px;line-height:1.4;font-weight:700;color:#00776b}.result em{font-size:13px}#caption{grid-column:1/-1;font-size:13px;color:#49626a;margin-top:-7px}#caption a{color:#006e67}#rangeMsg{color:#975009;font-weight:600}#amps:invalid{border-color:#ad5314}
+@media(max-width:920px){#calc{grid-template-columns:1fr 1fr;padding:17px;gap:16px}#control{grid-column:1/-1}.result{padding-left:10px}.result output{font-size:27px}#calc label,.result{font-size:14px}}
+@media print{#calc{break-inside:avoid}}
+</style>
+<section id="calc" aria-label="BHB estimator">
+<div id="control"><div class="entry"><label for="amps">Mean current (µA)<br><em>Five readings at −0.04 V</em></label><input id="amps" type="number" min="2.2319" max="15.39089" step="any" value="3.7152" inputmode="decimal" required></div>
+<input type="range" id="track" min="2.2319" max="15.39089" step="0.00001" value="3.7152" aria-label="Mean current in microamperes">
+<div class="limits"><span>2.2319 µA</span><span>15.39089 µA</span></div></div>
+<div class="result">Estimated milk BHB<output id="milk" for="amps track">0.080</output><em>mmol/L</em></div>
+<div class="result">Estimated blood BHB<output id="blood" for="amps track">1.200</output><em>mmol/L</em></div>
+<div id="caption"><div id="rangeMsg" role="status"></div>Modeled current limits use the <a href="https://pubmed.ncbi.nlm.nih.gov/15905430/" target="_blank" rel="noopener">observed milk range of 0.010–0.631 mmol/L</a>. Sensor calibration remains unverified.</div>
+</section>
+<script>
+(()=>{
+const el=id=>document.getElementById(id),box=el('amps'),bar=el('track'),milk=el('milk'),blood=el('blood'),msg=el('rangeMsg');
+function update(){
+const i=box.valueAsNumber;
+if(!box.validity.valid||!Number.isFinite(i)){
+milk.value=blood.value='—';msg.textContent='Enter a current between 2.2319 and 15.39089 µA.';return;
+}
+bar.value=String(i);
+const m=(i-2.02)/21.19,within=i>=2.6845&&i<=8.88758;
+milk.value=m.toFixed(3);
+blood.value=within?(1.2+9.511624827159126*(m-.080)).toFixed(3):'—';
+msg.textContent=within?'':'Blood estimates are available only within the training range of 2.6845–8.88758 µA.';
+}
+bar.oninput=()=>{box.value=bar.value;update()};
+box.oninput=update;
+box.onkeydown=e=>{if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();box.value=Math.max(+bar.min,Math.min(+bar.max,+bar.value+(e.key==='ArrowUp'?.01:-.01))).toFixed(5);update()}};
+update();
+})();
+</script>
+<section>
+        <div class="row">
+            <h2>Predicted vs. reference blood BHB</h2>
+            <div class="key"><span><i style="background:#09a593"></i>Predicted</span><span><i
+                        style="background:#254467"></i>Reference</span></div>
+        </div>
+        <div class="chart"><svg viewBox="0 0 1100 345"
+                aria-label="Blood BHB by cow in mmol/L. Training cows 01 to 15 and testing cows 16 to 25.">
+                <rect x="50" y="6" width="615" height="31" rx="5" fill="#eff3f7" />
+                <rect x="669" y="6" width="406" height="31" rx="5" fill="#deF4ee" />
+                <text x="357" y="27" text-anchor="middle" style="font-weight:650">Training · 15 cows</text><text x="872"
+                    y="27" text-anchor="middle" style="font-weight:650;fill:#097464">Testing · 10 cows</text>
+                <text x="2" y="56">mmol/L</text>
+                <path d="M666 40V316" stroke="#9eb6b7" stroke-dasharray="4 4" />
+                <path d="M50 292H1075" stroke="#dfe7ea" /><text x="35" y="296" text-anchor="end">0</text>
+                <path d="M50 236H1075" stroke="#dfe7ea" /><text x="35" y="240" text-anchor="end">1</text>
+                <path d="M50 180H1075" stroke="#dfe7ea" /><text x="35" y="184" text-anchor="end">2</text>
+                <path d="M50 124H1075" stroke="#dfe7ea" /><text x="35" y="128" text-anchor="end">3</text>
+                <path d="M50 68H1075" stroke="#dfe7ea" /><text x="35" y="72" text-anchor="end">4</text>
+                <g tabindex="0" data-label="Cow 01 · Predicted 0.7373 · Reference 0.5102 · Error +0.2271 mmol/L"
+                    aria-label="Cow 01 · Predicted 0.7373 · Reference 0.5102 · Error +0.2271 mmol/L">
+                    <rect class="bg" x="51.5" y="60" width="38" height="232" fill="transparent" />
+                    <rect x="58.5" y="250.709" width="11" height="41.291" rx="2" fill="#09a593" />
+                    <rect x="71.5" y="263.429" width="11" height="28.571" rx="2" fill="#254467" /><text x="70.5" y="313"
+                        text-anchor="middle">01</text>
+                </g>
+                <g tabindex="0" data-label="Cow 02 · Predicted 1.7477 · Reference 1.6853 · Error +0.0624 mmol/L"
+                    aria-label="Cow 02 · Predicted 1.7477 · Reference 1.6853 · Error +0.0624 mmol/L">
+                    <rect class="bg" x="92.5" y="60" width="38" height="232" fill="transparent" />
+                    <rect x="99.5" y="194.129" width="11" height="97.871" rx="2" fill="#09a593" />
+                    <rect x="112.5" y="197.623" width="11" height="94.377" rx="2" fill="#254467" /><text x="111.5"
+                        y="313" text-anchor="middle">02</text>
+                </g>
+                <g tabindex="0" data-label="Cow 03 · Predicted 0.7904 · Reference 0.7537 · Error +0.0367 mmol/L"
+                    aria-label="Cow 03 · Predicted 0.7904 · Reference 0.7537 · Error +0.0367 mmol/L">
+                    <rect class="bg" x="133.5" y="60" width="38" height="232" fill="transparent" />
+                    <rect x="140.5" y="247.737" width="11" height="44.263" rx="2" fill="#09a593" />
+                    <rect x="153.5" y="249.793" width="11" height="42.207" rx="2" fill="#254467" /><text x="152.5"
+                        y="313" text-anchor="middle">03</text>
+                </g>
+                <g tabindex="0" data-label="Cow 04 · Predicted 1.2215 · Reference 1.1100 · Error +0.1115 mmol/L"
+                    aria-label="Cow 04 · Predicted 1.2215 · Reference 1.1100 · Error +0.1115 mmol/L">
+                    <rect class="bg" x="174.5" y="60" width="38" height="232" fill="transparent" />
+                    <rect x="181.5" y="223.597" width="11" height="68.403" rx="2" fill="#09a593" />
+                    <rect x="194.5" y="229.840" width="11" height="62.160" rx="2" fill="#254467" /><text x="193.5"
+                        y="313" text-anchor="middle">04</text>
+                </g>
+                <g tabindex="0" data-label="Cow 05 · Predicted 2.4889 · Reference 2.4895 · Error -0.0006 mmol/L"
+                    aria-label="Cow 05 · Predicted 2.4889 · Reference 2.4895 · Error -0.0006 mmol/L">
+                    <rect class="bg" x="215.5" y="60" width="38" height="232" fill="transparent" />
+                    <rect x="222.5" y="152.623" width="11" height="139.377" rx="2" fill="#09a593" />
+                    <rect x="235.5" y="152.588" width="11" height="139.412" rx="2" fill="#254467" /><text x="234.5"
+                        y="313" text-anchor="middle">05</text>
+                </g>
+                <g tabindex="0" data-label="Cow 06 · Predicted 0.8459 · Reference 0.4811 · Error +0.3648 mmol/L"
+                    aria-label="Cow 06 · Predicted 0.8459 · Reference 0.4811 · Error +0.3648 mmol/L">
+                    <rect class="bg" x="256.5" y="60" width="38" height="232" fill="transparent" />
+                    <rect x="263.5" y="244.629" width="11" height="47.371" rx="2" fill="#09a593" />
+                    <rect x="276.5" y="265.058" width="11" height="26.942" rx="2" fill="#254467" /><text x="275.5"
+                        y="313" text-anchor="middle">06</text>
+                </g>
+                <g tabindex="0" data-label="Cow 07 · Predicted 1.0085 · Reference 0.9685 · Error +0.0400 mmol/L"
+                    aria-label="Cow 07 · Predicted 1.0085 · Reference 0.9685 · Error +0.0400 mmol/L">
+                    <rect class="bg" x="297.5" y="60" width="38" height="232" fill="transparent" />
+                    <rect x="304.5" y="235.525" width="11" height="56.475" rx="2" fill="#09a593" />
+                    <rect x="317.5" y="237.764" width="11" height="54.236" rx="2" fill="#254467" /><text x="316.5"
+                        y="313" text-anchor="middle">07</text>
+                </g>
+                <g tabindex="0" data-label="Cow 08 · Predicted 1.2137 · Reference 1.3628 · Error -0.1491 mmol/L"
+                    aria-label="Cow 08 · Predicted 1.2137 · Reference 1.3628 · Error -0.1491 mmol/L">
+                    <rect class="bg" x="338.5" y="60" width="38" height="232" fill="transparent" />
+                    <rect x="345.5" y="224.033" width="11" height="67.967" rx="2" fill="#09a593" />
+                    <rect x="358.5" y="215.683" width="11" height="76.317" rx="2" fill="#254467" /><text x="357.5"
+                        y="313" text-anchor="middle">08</text>
+                </g>
+                <g tabindex="0" data-label="Cow 09 · Predicted 1.6126 · Reference 1.7778 · Error -0.1652 mmol/L"
+                    aria-label="Cow 09 · Predicted 1.6126 · Reference 1.7778 · Error -0.1652 mmol/L">
+                    <rect class="bg" x="379.5" y="60" width="38" height="232" fill="transparent" />
+                    <rect x="386.5" y="201.696" width="11" height="90.304" rx="2" fill="#09a593" />
+                    <rect x="399.5" y="192.443" width="11" height="99.557" rx="2" fill="#254467" /><text x="398.5"
+                        y="313" text-anchor="middle">09</text>
+                </g>
+                <g tabindex="0" data-label="Cow 10 · Predicted 0.7922 · Reference 0.6882 · Error +0.1040 mmol/L"
+                    aria-label="Cow 10 · Predicted 0.7922 · Reference 0.6882 · Error +0.1040 mmol/L">
+                    <rect class="bg" x="420.5" y="60" width="38" height="232" fill="transparent" />
+                    <rect x="427.5" y="247.636" width="11" height="44.364" rx="2" fill="#09a593" />
+                    <rect x="440.5" y="253.461" width="11" height="38.539" rx="2" fill="#254467" /><text x="439.5"
+                        y="313" text-anchor="middle">10</text>
+                </g>
+                <g tabindex="0" data-label="Cow 11 · Predicted 0.7906 · Reference 0.6623 · Error +0.1283 mmol/L"
+                    aria-label="Cow 11 · Predicted 0.7906 · Reference 0.6623 · Error +0.1283 mmol/L">
+                    <rect class="bg" x="461.5" y="60" width="38" height="232" fill="transparent" />
+                    <rect x="468.5" y="247.725" width="11" height="44.275" rx="2" fill="#09a593" />
+                    <rect x="481.5" y="254.911" width="11" height="37.089" rx="2" fill="#254467" /><text x="480.5"
+                        y="313" text-anchor="middle">11</text>
+                </g>
+                <g tabindex="0" data-label="Cow 12 · Predicted 3.5217 · Reference 3.3346 · Error +0.1871 mmol/L"
+                    aria-label="Cow 12 · Predicted 3.5217 · Reference 3.3346 · Error +0.1871 mmol/L">
+                    <rect class="bg" x="502.5" y="60" width="38" height="232" fill="transparent" />
+                    <rect x="509.5" y="94.782" width="11" height="197.218" rx="2" fill="#09a593" />
+                    <rect x="522.5" y="105.262" width="11" height="186.738" rx="2" fill="#254467" /><text x="521.5"
+                        y="313" text-anchor="middle">12</text>
+                </g>
+                <g tabindex="0" data-label="Cow 13 · Predicted 0.7632 · Reference 0.8282 · Error -0.0650 mmol/L"
+                    aria-label="Cow 13 · Predicted 0.7632 · Reference 0.8282 · Error -0.0650 mmol/L">
+                    <rect class="bg" x="543.5" y="60" width="38" height="232" fill="transparent" />
+                    <rect x="550.5" y="249.258" width="11" height="42.742" rx="2" fill="#09a593" />
+                    <rect x="563.5" y="245.621" width="11" height="46.379" rx="2" fill="#254467" /><text x="562.5"
+                        y="313" text-anchor="middle">13</text>
+                </g>
+                <g tabindex="0" data-label="Cow 14 · Predicted 1.4739 · Reference 1.5065 · Error -0.0326 mmol/L"
+                    aria-label="Cow 14 · Predicted 1.4739 · Reference 1.5065 · Error -0.0326 mmol/L">
+                    <rect class="bg" x="584.5" y="60" width="38" height="232" fill="transparent" />
+                    <rect x="591.5" y="209.462" width="11" height="82.538" rx="2" fill="#09a593" />
+                    <rect x="604.5" y="207.636" width="11" height="84.364" rx="2" fill="#254467" /><text x="603.5"
+                        y="313" text-anchor="middle">14</text>
+                </g>
+                <g tabindex="0" data-label="Cow 15 · Predicted 0.7465 · Reference 0.5975 · Error +0.1490 mmol/L"
+                    aria-label="Cow 15 · Predicted 0.7465 · Reference 0.5975 · Error +0.1490 mmol/L">
+                    <rect class="bg" x="625.5" y="60" width="38" height="232" fill="transparent" />
+                    <rect x="632.5" y="250.193" width="11" height="41.807" rx="2" fill="#09a593" />
+                    <rect x="645.5" y="258.540" width="11" height="33.460" rx="2" fill="#254467" /><text x="644.5"
+                        y="313" text-anchor="middle">15</text>
+                </g>
+                <g tabindex="0" data-label="Cow 16 · Predicted 1.1778 · Reference 1.0900 · Error +0.0878 mmol/L"
+                    aria-label="Cow 16 · Predicted 1.1778 · Reference 1.0900 · Error +0.0878 mmol/L">
+                    <rect class="bg" x="666.5" y="60" width="38" height="232" fill="transparent" />
+                    <rect x="673.5" y="226.045" width="11" height="65.955" rx="2" fill="#09a593" />
+                    <rect x="686.5" y="230.960" width="11" height="61.040" rx="2" fill="#254467" /><text x="685.5"
+                        y="313" text-anchor="middle">16</text>
+                </g>
+                <g tabindex="0" data-label="Cow 17 · Predicted 2.5032 · Reference 2.3350 · Error +0.1682 mmol/L"
+                    aria-label="Cow 17 · Predicted 2.5032 · Reference 2.3350 · Error +0.1682 mmol/L">
+                    <rect class="bg" x="707.5" y="60" width="38" height="232" fill="transparent" />
+                    <rect x="714.5" y="151.819" width="11" height="140.181" rx="2" fill="#09a593" />
+                    <rect x="727.5" y="161.240" width="11" height="130.760" rx="2" fill="#254467" /><text x="726.5"
+                        y="313" text-anchor="middle">17</text>
+                </g>
+                <g tabindex="0" data-label="Cow 18 · Predicted 0.8532 · Reference 0.7162 · Error +0.1370 mmol/L"
+                    aria-label="Cow 18 · Predicted 0.8532 · Reference 0.7162 · Error +0.1370 mmol/L">
+                    <rect class="bg" x="748.5" y="60" width="38" height="232" fill="transparent" />
+                    <rect x="755.5" y="244.223" width="11" height="47.777" rx="2" fill="#09a593" />
+                    <rect x="768.5" y="251.893" width="11" height="40.107" rx="2" fill="#254467" /><text x="767.5"
+                        y="313" text-anchor="middle">18</text>
+                </g>
+                <g tabindex="0" data-label="Cow 19 · Predicted 0.8951 · Reference 0.8884 · Error +0.0067 mmol/L"
+                    aria-label="Cow 19 · Predicted 0.8951 · Reference 0.8884 · Error +0.0067 mmol/L">
+                    <rect class="bg" x="789.5" y="60" width="38" height="232" fill="transparent" />
+                    <rect x="796.5" y="241.877" width="11" height="50.123" rx="2" fill="#09a593" />
+                    <rect x="809.5" y="242.250" width="11" height="49.750" rx="2" fill="#254467" /><text x="808.5"
+                        y="313" text-anchor="middle">19</text>
+                </g>
+                <g tabindex="0" data-label="Cow 20 · Predicted 0.8007 · Reference 0.6756 · Error +0.1251 mmol/L"
+                    aria-label="Cow 20 · Predicted 0.8007 · Reference 0.6756 · Error +0.1251 mmol/L">
+                    <rect class="bg" x="830.5" y="60" width="38" height="232" fill="transparent" />
+                    <rect x="837.5" y="247.163" width="11" height="44.837" rx="2" fill="#09a593" />
+                    <rect x="850.5" y="254.166" width="11" height="37.834" rx="2" fill="#254467" /><text x="849.5"
+                        y="313" text-anchor="middle">20</text>
+                </g>
+                <g tabindex="0" data-label="Cow 21 · Predicted 1.2749 · Reference 1.0475 · Error +0.2274 mmol/L"
+                    aria-label="Cow 21 · Predicted 1.2749 · Reference 1.0475 · Error +0.2274 mmol/L">
+                    <rect class="bg" x="871.5" y="60" width="38" height="232" fill="transparent" />
+                    <rect x="878.5" y="220.605" width="11" height="71.395" rx="2" fill="#09a593" />
+                    <rect x="891.5" y="233.340" width="11" height="58.660" rx="2" fill="#254467" /><text x="890.5"
+                        y="313" text-anchor="middle">21</text>
+                </g>
+                <g tabindex="0" data-label="Cow 22 · Predicted 1.2612 · Reference 1.4034 · Error -0.1422 mmol/L"
+                    aria-label="Cow 22 · Predicted 1.2612 · Reference 1.4034 · Error -0.1422 mmol/L">
+                    <rect class="bg" x="912.5" y="60" width="38" height="232" fill="transparent" />
+                    <rect x="919.5" y="221.375" width="11" height="70.625" rx="2" fill="#09a593" />
+                    <rect x="932.5" y="213.410" width="11" height="78.590" rx="2" fill="#254467" /><text x="931.5"
+                        y="313" text-anchor="middle">22</text>
+                </g>
+                <g tabindex="0" data-label="Cow 23 · Predicted 0.7775 · Reference 0.5006 · Error +0.2769 mmol/L"
+                    aria-label="Cow 23 · Predicted 0.7775 · Reference 0.5006 · Error +0.2769 mmol/L">
+                    <rect class="bg" x="953.5" y="60" width="38" height="232" fill="transparent" />
+                    <rect x="960.5" y="248.460" width="11" height="43.540" rx="2" fill="#09a593" />
+                    <rect x="973.5" y="263.966" width="11" height="28.034" rx="2" fill="#254467" /><text x="972.5"
+                        y="313" text-anchor="middle">23</text>
+                </g>
+                <g tabindex="0" data-label="Cow 24 · Predicted 2.1978 · Reference 2.2005 · Error -0.0027 mmol/L"
+                    aria-label="Cow 24 · Predicted 2.1978 · Reference 2.2005 · Error -0.0027 mmol/L">
+                    <rect class="bg" x="994.5" y="60" width="38" height="232" fill="transparent" />
+                    <rect x="1001.5" y="168.924" width="11" height="123.076" rx="2" fill="#09a593" />
+                    <rect x="1014.5" y="168.772" width="11" height="123.228" rx="2" fill="#254467" /><text x="1013.5"
+                        y="313" text-anchor="middle">24</text>
+                </g>
+                <g tabindex="0" data-label="Cow 25 · Predicted 0.9111 · Reference 0.8190 · Error +0.0921 mmol/L"
+                    aria-label="Cow 25 · Predicted 0.9111 · Reference 0.8190 · Error +0.0921 mmol/L">
+                    <rect class="bg" x="1035.5" y="60" width="38" height="232" fill="transparent" />
+                    <rect x="1042.5" y="240.980" width="11" height="51.020" rx="2" fill="#09a593" />
+                    <rect x="1055.5" y="246.136" width="11" height="45.864" rx="2" fill="#254467" /><text x="1054.5"
+                        y="313" text-anchor="middle">25</text>
+                </g><text x="560" y="339" text-anchor="middle">Cow ID</text>
+            </svg></div>
+    </section>
+    <footer><strong>Screening at 1.2 mM</strong><span>Cows 04 and 21 were set as false positives. Mean absolute error
+            was <b>0.122 mmol/L</b> in training and <b>0.127 mmol/L</b> in testing.</span></footer><!--second-->
+    <div class="chart" style="margin-top:24px;break-before:page"><svg xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 1120 594" width="100%" height="auto" role="img"
+            aria-label="Mean current versus reference blood BHB in 25 simulated cows"
+            style="font-family:Arial,sans-serif">
+            <rect width="1120" height="594" rx="16" fill="white" /><text x="34" y="41" text-anchor="start"
+                font-size="25" font-weight="700" fill="#122c3c">Mean sensor current vs. reference blood BHB</text><text
+                x="1080" y="40" text-anchor="end" font-size="15" font-weight="600" fill="#097464"></text>
+            <path d="M90 124L90 508" stroke="#dce6e8" stroke-width="1" stroke-dasharray="none" /><text x="90" y="535"
+                text-anchor="middle" font-size="15" font-weight="400" fill="#425e70">2</text>
+            <path d="M230 124L230 508" stroke="#dce6e8" stroke-width="1" stroke-dasharray="none" /><text x="230" y="535"
+                text-anchor="middle" font-size="15" font-weight="400" fill="#425e70">3</text>
+            <path d="M370 124L370 508" stroke="#dce6e8" stroke-width="1" stroke-dasharray="none" /><text x="370" y="535"
+                text-anchor="middle" font-size="15" font-weight="400" fill="#425e70">4</text>
+            <path d="M510 124L510 508" stroke="#dce6e8" stroke-width="1" stroke-dasharray="none" /><text x="510" y="535"
+                text-anchor="middle" font-size="15" font-weight="400" fill="#425e70">5</text>
+            <path d="M650 124L650 508" stroke="#dce6e8" stroke-width="1" stroke-dasharray="none" /><text x="650" y="535"
+                text-anchor="middle" font-size="15" font-weight="400" fill="#425e70">6</text>
+            <path d="M790 124L790 508" stroke="#dce6e8" stroke-width="1" stroke-dasharray="none" /><text x="790" y="535"
+                text-anchor="middle" font-size="15" font-weight="400" fill="#425e70">7</text>
+            <path d="M930 124L930 508" stroke="#dce6e8" stroke-width="1" stroke-dasharray="none" /><text x="930" y="535"
+                text-anchor="middle" font-size="15" font-weight="400" fill="#425e70">8</text>
+            <path d="M1070 124L1070 508" stroke="#dce6e8" stroke-width="1" stroke-dasharray="none" /><text x="1070"
+                y="535" text-anchor="middle" font-size="15" font-weight="400" fill="#425e70">9</text>
+            <path d="M90 508.0L1070 508.0" stroke="#dce6e8" stroke-width="1" stroke-dasharray="none" /><text x="72"
+                y="513.0" text-anchor="end" font-size="15" font-weight="400" fill="#425e70">0</text>
+            <path d="M90 460.0L1070 460.0" stroke="#dce6e8" stroke-width="1" stroke-dasharray="none" /><text x="72"
+                y="465.0" text-anchor="end" font-size="15" font-weight="400" fill="#425e70">0.5</text>
+            <path d="M90 412.0L1070 412.0" stroke="#dce6e8" stroke-width="1" stroke-dasharray="none" /><text x="72"
+                y="417.0" text-anchor="end" font-size="15" font-weight="400" fill="#425e70">1</text>
+            <path d="M90 364.0L1070 364.0" stroke="#dce6e8" stroke-width="1" stroke-dasharray="none" /><text x="72"
+                y="369.0" text-anchor="end" font-size="15" font-weight="400" fill="#425e70">1.5</text>
+            <path d="M90 316.0L1070 316.0" stroke="#dce6e8" stroke-width="1" stroke-dasharray="none" /><text x="72"
+                y="321.0" text-anchor="end" font-size="15" font-weight="400" fill="#425e70">2</text>
+            <path d="M90 268.0L1070 268.0" stroke="#dce6e8" stroke-width="1" stroke-dasharray="none" /><text x="72"
+                y="273.0" text-anchor="end" font-size="15" font-weight="400" fill="#425e70">2.5</text>
+            <path d="M90 220.0L1070 220.0" stroke="#dce6e8" stroke-width="1" stroke-dasharray="none" /><text x="72"
+                y="225.0" text-anchor="end" font-size="15" font-weight="400" fill="#425e70">3</text>
+            <path d="M90 172.0L1070 172.0" stroke="#dce6e8" stroke-width="1" stroke-dasharray="none" /><text x="72"
+                y="177.0" text-anchor="end" font-size="15" font-weight="400" fill="#425e70">3.5</text>
+            <path d="M90 124.0L1070 124.0" stroke="#dce6e8" stroke-width="1" stroke-dasharray="none" /><text x="72"
+                y="129.0" text-anchor="end" font-size="15" font-weight="400" fill="#425e70">4</text><text x="580"
+                y="573" text-anchor="middle" font-size="17" font-weight="400" fill="#122c3c">Mean modeled current (µA)
+                at assumed −0.04 V vs Ag/AgCl</text><text transform="translate(26 316) rotate(-90)" text-anchor="middle"
+                font-size="17" fill="#122c3c">Reference blood BHB (mmol/L)</text>
+            <circle cx="99" cy="83" r="6.5" fill="#254467" stroke="white" stroke-width="1.4" /><text x="116" y="88"
+                text-anchor="start" font-size="15" font-weight="400" fill="#425e70">Training (15)</text>
+            <path d="M265 75l8 8 -8 8 -8 -8Z" fill="#00a38c" stroke="white" stroke-width="1.4" /><text x="282" y="88"
+                text-anchor="start" font-size="15" font-weight="400" fill="#425e70">Testing (10)</text>
+            <path d="M438 83L481 83" stroke="#cc672b" stroke-width="3" stroke-dasharray="none" /><text x="493" y="88"
+                text-anchor="start" font-size="15" font-weight="400" fill="#425e70">Fitted blood BHB (mM) = 1.2 +
+                0.44887 × (mean current − 3.7152)</text>
+            <path d="M90 466.71111537267063L1070 165.06827045155688" stroke="#cc672b" stroke-width="2.8"
+                stroke-dasharray="none" />
+            <g>
+                <title>Cow 01 | 2.68450 µA | Reference 0.5102 mmol/L | Prediction 0.7373 mmol/L</title>
+                <circle cx="185.82999999999998" cy="459.0208" r="6.5" fill="#254467" stroke="white"
+                    stroke-width="1.4" />
+            </g>
+            <g>
+                <title>Cow 02 | 4.93536 µA | Reference 1.6853 mmol/L | Prediction 1.7477 mmol/L</title>
+                <circle cx="500.9504" cy="346.21119999999996" r="6.5" fill="#254467" stroke="white"
+                    stroke-width="1.4" />
+            </g>
+            <g>
+                <title>Cow 03 | 2.80270 µA | Reference 0.7537 mmol/L | Prediction 0.7904 mmol/L</title>
+                <circle cx="202.37800000000004" cy="435.64480000000003" r="6.5" fill="#254467" stroke="white"
+                    stroke-width="1.4" />
+            </g>
+            <g>
+                <title>Cow 04 | 3.76304 µA | Reference 1.1100 mmol/L | Prediction 1.2215 mmol/L</title>
+                <circle cx="336.8256" cy="401.44" r="6.5" fill="#254467" stroke="white" stroke-width="1.4" />
+            </g>
+            <g>
+                <title>Cow 05 | 6.58656 µA | Reference 2.4895 mmol/L | Prediction 2.4889 mmol/L</title>
+                <circle cx="732.1184000000001" cy="269.008" r="6.5" fill="#254467" stroke="white" stroke-width="1.4" />
+            </g>
+            <g>
+                <title>Cow 06 | 2.92634 µA | Reference 0.4811 mmol/L | Prediction 0.8459 mmol/L</title>
+                <circle cx="219.68760000000003" cy="461.8144" r="6.5" fill="#254467" stroke="white"
+                    stroke-width="1.4" />
+            </g>
+            <g>
+                <title>Cow 07 | 3.28854 µA | Reference 0.9685 mmol/L | Prediction 1.0085 mmol/L</title>
+                <circle cx="270.39559999999994" cy="415.024" r="6.5" fill="#254467" stroke="white" stroke-width="1.4" />
+            </g>
+            <g>
+                <title>Cow 08 | 3.74572 µA | Reference 1.3628 mmol/L | Prediction 1.2137 mmol/L</title>
+                <circle cx="334.4008" cy="377.1712" r="6.5" fill="#254467" stroke="white" stroke-width="1.4" />
+            </g>
+            <g>
+                <title>Cow 09 | 4.63432 µA | Reference 1.7778 mmol/L | Prediction 1.6126 mmol/L</title>
+                <circle cx="458.80479999999994" cy="337.33119999999997" r="6.5" fill="#254467" stroke="white"
+                    stroke-width="1.4" />
+            </g>
+            <g>
+                <title>Cow 10 | 2.80672 µA | Reference 0.6882 mmol/L | Prediction 0.7922 mmol/L</title>
+                <circle cx="202.94079999999997" cy="441.9328" r="6.5" fill="#254467" stroke="white"
+                    stroke-width="1.4" />
+            </g>
+            <g>
+                <title>Cow 11 | 2.80318 µA | Reference 0.6623 mmol/L | Prediction 0.7906 mmol/L</title>
+                <circle cx="202.44519999999997" cy="444.4192" r="6.5" fill="#254467" stroke="white"
+                    stroke-width="1.4" />
+            </g>
+            <g>
+                <title>Cow 12 | 8.88758 µA | Reference 3.3346 mmol/L | Prediction 3.5217 mmol/L</title>
+                <circle cx="1054.2612" cy="187.8784" r="6.5" fill="#254467" stroke="white" stroke-width="1.4" />
+            </g>
+            <g>
+                <title>Cow 13 | 2.74220 µA | Reference 0.8282 mmol/L | Prediction 0.7632 mmol/L</title>
+                <circle cx="193.90800000000002" cy="428.4928" r="6.5" fill="#254467" stroke="white"
+                    stroke-width="1.4" />
+            </g>
+            <g>
+                <title>Cow 14 | 4.32536 µA | Reference 1.5065 mmol/L | Prediction 1.4739 mmol/L</title>
+                <circle cx="415.55039999999997" cy="363.376" r="6.5" fill="#254467" stroke="white" stroke-width="1.4" />
+            </g>
+            <g>
+                <title>Cow 15 | 2.70500 µA | Reference 0.5975 mmol/L | Prediction 0.7465 mmol/L</title>
+                <circle cx="188.70000000000002" cy="450.64" r="6.5" fill="#254467" stroke="white" stroke-width="1.4" />
+            </g>
+            <g>
+                <title>Cow 16 | 3.66566 µA | Reference 1.0900 mmol/L | Prediction 1.1778 mmol/L</title>
+                <path d="M323.1924 395.36l8 8 -8 8 -8 -8Z" fill="#00a38c" stroke="white" stroke-width="1.4" />
+            </g>
+            <g>
+                <title>Cow 17 | 6.61856 µA | Reference 2.3350 mmol/L | Prediction 2.5032 mmol/L</title>
+                <path d="M736.5984000000001 275.84000000000003l8 8 -8 8 -8 -8Z" fill="#00a38c" stroke="white"
+                    stroke-width="1.4" />
+            </g>
+            <g>
+                <title>Cow 18 | 2.94250 µA | Reference 0.7162 mmol/L | Prediction 0.8532 mmol/L</title>
+                <path d="M221.95 431.2448l8 8 -8 8 -8 -8Z" fill="#00a38c" stroke="white" stroke-width="1.4" />
+            </g>
+            <g>
+                <title>Cow 19 | 3.03586 µA | Reference 0.8884 mmol/L | Prediction 0.8951 mmol/L</title>
+                <path d="M235.0204 414.7136l8 8 -8 8 -8 -8Z" fill="#00a38c" stroke="white" stroke-width="1.4" />
+            </g>
+            <g>
+                <title>Cow 20 | 2.82554 µA | Reference 0.6756 mmol/L | Prediction 0.8007 mmol/L</title>
+                <path d="M205.5756 435.1424l8 8 -8 8 -8 -8Z" fill="#00a38c" stroke="white" stroke-width="1.4" />
+            </g>
+            <g>
+                <title>Cow 21 | 3.88210 µA | Reference 1.0475 mmol/L | Prediction 1.2749 mmol/L</title>
+                <path d="M353.49399999999997 399.44l8 8 -8 8 -8 -8Z" fill="#00a38c" stroke="white" stroke-width="1.4" />
+            </g>
+            <g>
+                <title>Cow 22 | 3.85144 µA | Reference 1.4034 mmol/L | Prediction 1.2612 mmol/L</title>
+                <path d="M349.20160000000004 365.2736l8 8 -8 8 -8 -8Z" fill="#00a38c" stroke="white"
+                    stroke-width="1.4" />
+            </g>
+            <g>
+                <title>Cow 23 | 2.77394 µA | Reference 0.5006 mmol/L | Prediction 0.7775 mmol/L</title>
+                <path d="M198.35160000000002 451.9424l8 8 -8 8 -8 -8Z" fill="#00a38c" stroke="white"
+                    stroke-width="1.4" />
+            </g>
+            <g>
+                <title>Cow 24 | 5.93806 µA | Reference 2.2005 mmol/L | Prediction 2.1978 mmol/L</title>
+                <path d="M641.3284 288.752l8 8 -8 8 -8 -8Z" fill="#00a38c" stroke="white" stroke-width="1.4" />
+            </g>
+            <g>
+                <title>Cow 25 | 3.07154 µA | Reference 0.8190 mmol/L | Prediction 0.9111 mmol/L</title>
+                <path d="M240.01560000000003 421.376l8 8 -8 8 -8 -8Z" fill="#00a38c" stroke="white"
+                    stroke-width="1.4" />
+            </g>
+        </svg></div>
+    <footer><strong>Calibration status</strong><span>Modeled readings span 2.44–9.00 µA. The voltage and current
+            response need verification in milk.</span></footer>
+</main>
+<div hidden id="tip"></div>
+<script>
+    const tip = document.getElementById('tip'); for (let g of document.querySelectorAll('g[data-label]')) {
+        function show() { tip.textContent = g.dataset.label; tip.hidden = false; let r = g.getBoundingClientRect(); tip.style.left = Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, r.x - 120)) + 'px'; tip.style.top = Math.max(5, r.y - 40) + 'px' }
+        g.onpointerenter = g.onfocus = g.onclick = show; g.onpointerleave = g.onblur = () => tip.hidden = true
+    }
+    document.onscroll = () => tip.hidden = true; document.querySelector('.chart').onscroll = () => tip.hidden = true
+</script>
+
+</html>
