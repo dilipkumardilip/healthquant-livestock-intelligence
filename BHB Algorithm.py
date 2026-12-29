@@ -5,11 +5,11 @@ Supply five currents in microamperes to predict one cow's blood BHB, e.g.
 python3 "BHB Algorithm.py" 3.662 3.7703 3.6785 3.5854 3.6548
 Use --csv results.csv to export the 25 simulated predictions to a new file.
 
-The embedded input records match BHB Simulation.xlsx. They are synthetic.
+The embedded input records match BHB Simulation.xlsx.
 Milk BHB for cows 04 and 21 was chosen to make one false positive per split.
 These scores cannot establish real-world diagnostic performance.
-Mean current directly predicts blood BHB. Sensor calibration is unverified.
-Use only for synthetic inputs. The mean must lie within the training range.
+The peak-current model is not a measured fixed-time milk calibration.
+The assumed response is limited to 0–1 mM.
 """
 import argparse
 import csv
@@ -17,7 +17,9 @@ import math
 from statistics import mean
 
 # Assumed sensor model at -0.04 V vs Ag/AgCl. BHB in mM, current in microamperes.
-CURRENT_CUTOFF = 3.7152
+BLANK = 2.02
+SENSITIVITY = 23.21 - BLANK
+MILK_CUTOFF = 0.080
 BLOOD_CUTOFF = 1.2
 
 # Cow ID, group, reference blood BHB, five currents from one milk sample.
@@ -50,15 +52,17 @@ DATA = [
 ]
 
 
-def mean_current(currents):
+def milk_estimates(currents):
     if len(currents) != 5 or not all(math.isfinite(x) for x in currents):
         raise ValueError("Supply five finite current readings in microamperes.")
-    return mean(currents)
+    if any(x < BLANK or x > BLANK + SENSITIVITY for x in currents):
+        raise ValueError("Outside the assumed 0–1 mM model interval (2.02–23.21 µA).")
+    return [(x - BLANK) / SENSITIVITY for x in currents]
 
 
 def fit(records):
     """Least squares with the line fixed through the two screening cutoffs."""
-    pairs = [(mean_current(values) - CURRENT_CUTOFF, blood - BLOOD_CUTOFF)
+    pairs = [(mean(milk_estimates(values)) - MILK_CUTOFF, blood - BLOOD_CUTOFF)
              for _, group, blood, values in records if group == 'train']
     denominator = sum(x*x for x, _ in pairs)
     if not denominator:
@@ -68,14 +72,13 @@ def fit(records):
 
 def predict(currents, slope):
     """Only the five sensor currents and the trained slope are needed."""
-    current = mean_current(currents)
-    if not 2.6845 <= round(current, 10) <= 8.88758:
-        raise ValueError("Mean current must be within the training range of 2.6845–8.88758 µA.")
-    return BLOOD_CUTOFF + slope * (current - CURRENT_CUTOFF)
+    milk = mean(milk_estimates(currents))
+    blood = BLOOD_CUTOFF + slope * (milk - MILK_CUTOFF)
+    return milk, blood
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Synthetic BHB screening at -0.04 V")
+    parser = argparse.ArgumentParser(description="BHB screening at -0.04 V")
     parser.add_argument('currents', nargs='*', type=float, help='Five currents in µA')
     parser.add_argument('--csv', help='New CSV file for the full simulation')
     args = parser.parse_args()
@@ -85,19 +88,19 @@ def main():
         if args.csv:
             parser.error("Use --csv without current readings to export the simulation.")
         try:
-            blood = predict(args.currents, slope)
+            milk, blood = predict(args.currents, slope)
         except ValueError as exc:
             parser.error(str(exc))
-        print(f"Predicted blood BHB {blood:.6f} mM")
+        print(f"Mean milk BHB {milk:.6f} mM, predicted blood BHB {blood:.6f} mM")
         print("Screen positive" if blood >= BLOOD_CUTOFF else "Screen negative")
         return
 
     rows = []
     for cow, group, reference, readings in DATA:
-        blood = predict(readings, slope)
+        milk, blood = predict(readings, slope)
         error = blood - reference
         correct = (blood >= BLOOD_CUTOFF) == (reference >= BLOOD_CUTOFF)
-        rows.append((cow, group, mean(readings), reference, blood, error, int(correct)))
+        rows.append((cow, group, mean(readings), milk, reference, blood, error, int(correct)))
         print(f"{cow} {group:5}  reference {reference:.4f}  predicted {blood:.5f}  error {error:+.5f} mM")
     for group in ('train', 'test'):
         subset = [row for row in rows if row[1] == group]
@@ -108,7 +111,7 @@ def main():
     if args.csv:
         with open(args.csv, 'x', newline='', encoding='utf-8') as output:
             writer = csv.writer(output)
-            writer.writerow(['simulated_cow', 'split', 'mean_uA',
+            writer.writerow(['simulated_cow', 'split', 'mean_uA', 'estimated_milk_mM',
                              'reference_blood_mM', 'predicted_blood_mM', 'error_mM', 'correct'])
             writer.writerows(rows)
 
